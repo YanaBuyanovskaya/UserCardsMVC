@@ -1,0 +1,25 @@
+﻿@model List<UserCardsMVC.Models.UserProfile>
+
+@{
+    ViewData["Title"] = "Главная"; 
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Пользователи</h2>
+
+    <div class="row g-3">
+        @foreach (var u in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@u.Nickname</h5>
+                        <p class="card-text"><strong>Статус:</strong> @u.Status</p>
+                        <p class="card-text"><strong>Дата рождения:</strong> @u.BirthDate.ToShortDateString()</p>
+                        <p class="card-text"><strong>Регистрация:</strong> @u.RegisteredAt.ToLocalTime()</p>
+                        <p class="card-text"><strong>Последний вход:</strong> @u.LastLoginAt.ToLocalTime()</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
